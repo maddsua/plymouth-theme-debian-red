@@ -1,6 +1,6 @@
 # Theme
 
-A slightly updated version of [somebody else's theme](https://github.com/itotm/plymouth-themes).
+A slightly updated and focused version of [itotm's theme](https://github.com/itotm/plymouth-themes).
 
 Changes:
 
