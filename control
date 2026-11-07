@@ -1,5 +1,4 @@
 Package: plymouth-theme-debian-red
-Version: 0.1.0
 Architecture: all
 Depends: plymouth-themes
 Suggests: kde-config-plymouth

@@ -28,12 +28,10 @@ jobs:
         uses: actions/checkout@v4
         with:
           lfs: 'true'
-      - name: Build
-        run: make clean build
-      - name: Prepare deb file
-        run: mv build/pkg.deb plymouth-theme-debian-red-${{ needs.extract-tag.outputs.version }}.deb
-      - name: Upload .deb tools package
-        run: gh release upload ${{ needs.extract-tag.outputs.tag }} plymouth-theme-debian-red-${{ needs.extract-tag.outputs.version }}.deb
+      - name: Build debian package
+        run: make build PACKAGE_VERSION=${{ needs.extract-tag.outputs.version }}
+      - name: Upload package artifact
+        run: gh release upload ${{ needs.extract-tag.outputs.tag }} .build/plymouth-theme-debian-red-${{ needs.extract-tag.outputs.version }}-all.deb
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}

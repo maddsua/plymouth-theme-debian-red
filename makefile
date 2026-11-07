@@ -1,14 +1,30 @@
+BUILD_DIR=.build
+PACKAGE_VERSION=0.0.0
+PACKAGE_DIR=$(BUILD_DIR)/plymouth-theme-debian-red-$(PACKAGE_VERSION)-all
+PACKAGE_CONTROL_DIR=$(PACKAGE_DIR)/DEBIAN
+PACKAGE_CONTROL=$(PACKAGE_CONTROL_DIR)/control
+PACKAGE_THEMES_DIR=$(PACKAGE_DIR)/usr/share/plymouth/themes
+PACKAGE_THEME_DIR=$(PACKAGE_THEMES_DIR)/debian-red
+PACKAGE_ARCHIVE=$(PACKAGE_DIR).deb
+
 .PHONY: all all-before all-after action-custom
 all: all-before build all-after
 
 clean: action-custom
-	rm -fr build
+	rm -fr $(BUILD_DIR)
 
-build: build/pkg.deb
+$(PACKAGE_CONTROL): control
+	mkdir -p $(PACKAGE_CONTROL_DIR)
+	cp control $(PACKAGE_CONTROL)
+	echo "Version: $(PACKAGE_VERSION)" >> $(PACKAGE_CONTROL)
 
-build/pkg.deb:
-	mkdir -p build/pkg/usr/share/plymouth/themes
-	cp -r theme build/pkg/usr/share/plymouth/themes/debian-red
-	cp -r control build/pkg/DEBIAN
-	cp previews/main.png build/pkg/usr/share/plymouth/themes/debian-red/preview.png
-	dpkg-deb -v --build build/pkg
+build: $(PACKAGE_ARCHIVE)
+
+install: $(PACKAGE_ARCHIVE)
+	sudo apt install ./$(PACKAGE_ARCHIVE)
+
+$(PACKAGE_ARCHIVE): $(PACKAGE_CONTROL)
+	mkdir -p $(PACKAGE_THEMES_DIR)
+	cp -rT theme $(PACKAGE_THEME_DIR)
+	cp previews/main.png $(PACKAGE_THEME_DIR)/preview.png
+	dpkg-deb --root-owner-group -v --build $(PACKAGE_DIR)
